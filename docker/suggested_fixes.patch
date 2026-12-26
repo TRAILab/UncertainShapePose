@@ -1,0 +1,32 @@
+diff --git a/utils/evo.py b/utils/evo.py
+index 61b1f7f..e78d81b 100644
+--- a/utils/evo.py
++++ b/utils/evo.py
+@@ -354,6 +354,7 @@ def evaluate_mesh_metric_io(gt_mesh, gt_t_world_obj, offset_no, scale_no,
+ 
+     # calculate iou in the transformed frame; Note: Need Pytorch3d Installation
+     try:
++        from pytorch3d.ops import box3d_overlap
+         vol, iou = box3d_overlap(bbox1_world.unsqueeze(0).cpu(), bbox2_world.unsqueeze(0).cpu())
+ 
+         iou_out = iou[0].item()
+@@ -537,7 +538,7 @@ def get_t_obj_norm_obj_origin(offset_no, scale_no):
+     '''
+     t_obj_norm_obj_origin = np.eye(4)
+     t_obj_norm_obj_origin[:3,:3] = np.eye(3) * scale_no
+-    t_obj_norm_obj_origin[:3,3] = offset_no
++    t_obj_norm_obj_origin[:3,3] = scale_no * offset_no
+ 
+     return t_obj_norm_obj_origin
+ 
+@@ -547,9 +548,7 @@ def estimation_to_world(T_co_norm, offset_no, scale_no, gt_t_world_cam):
+ 
+     @ input: T_co_norm 4x4 matrix, with scale
+     '''
+-    T_co_origin = T_co_norm.copy()
+-    T_co_origin[:3,:3] = T_co_norm[:3,:3] @ (np.eye(3) * scale_no)
+-    T_co_origin[:3,3] = T_co_norm[:3,3] + offset_no
++    T_co_origin = T_co_norm @ get_t_obj_norm_obj_origin(offset_no, scale_no)
+ 
+     T_wo_origin = gt_t_world_cam @ T_co_origin
+ 

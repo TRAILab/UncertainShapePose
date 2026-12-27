@@ -196,3 +196,13 @@ points, and over 100 bins of the error.
 The value over all points does not meet the limit. The value over bins with threshold 0.2 does, but the paper does not
 say which one it uses, and two chairs are too few to confirm or to doubt the table. Chairs 9 and 10, which fail the
 pose rule, have lower values (0.07 to 0.29 over all points).
+
+### Final test from a fresh clone
+
+The branch was cloned again, the image was built without cache, and the data were downloaded again with the final
+`docker/fetch_data.sh`. Demo with the default options (10 views, seed 1):
+
+- First run: **FAIL**. Chairs 7 and 8 were not reconstructed (2 of 4), so L1 and L3 failed. `run_system.py` printed only
+  "Optimization failure", because an `except` hides the reason. Another program had started at the same moment and the
+  memory of the GPU was full (24.0 of 24.6 GB), so a lack of memory is the likely reason, but we have no message that shows it.
+- Second run, same image and same limits: **PASS**, with the same values as seed 1 in the table above. Optimization took 44-109 s per chair.

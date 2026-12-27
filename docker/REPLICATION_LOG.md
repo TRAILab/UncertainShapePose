@@ -199,7 +199,8 @@ pose rule, have lower values (0.07 to 0.29 over all points).
 
 ### Final test from a fresh clone
 
-The branch was cloned again, the image was built without cache, and the data were downloaded again with the final
+The branch was cloned again, the image was built again (only the base and the apt layer came from the cache), and the
+data were downloaded again with the final
 `docker/fetch_data.sh`. Demo with the default options (10 views, seed 1):
 
 - First run: **FAIL**. Chairs 7 and 8 were not reconstructed (2 of 4), so L1 and L3 failed. `run_system.py` printed only
